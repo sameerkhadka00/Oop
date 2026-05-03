@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MiniShop — Complete OOP Project Presentation</title>
+<style>
+  :root{
+    --bg:#0b1220; --panel:#111b2d; --panel2:#17243a; --ink:#f8fafc; --muted:#b6c3d6;
+    --accent:#ff9900; --accent2:#6d5dfc; --green:#20c997; --red:#ef4444; --blue:#38bdf8;
+    --card:#ffffff; --dark:#0f172a; --soft:#eef3f8;
+  }
+  *{box-sizing:border-box} html,body{margin:0;height:100%;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);overflow:hidden}
+  .deck{height:100vh;width:100vw;position:relative;overflow:hidden;background:radial-gradient(circle at 20% 10%,#24375d 0,#0b1220 38%,#050914 100%)}
+  .slide{position:absolute;inset:0;padding:54px 72px 58px;display:none;opacity:0;transform:translateX(32px);transition:.35s ease;overflow:hidden}
+  .slide.active{display:flex;opacity:1;transform:translateX(0)}
+  .slide-inner{width:100%;height:100%;display:flex;flex-direction:column;gap:28px;position:relative;z-index:2}
+  .title-slide{align-items:flex-start;justify-content:center;background:linear-gradient(135deg,rgba(9,16,31,.98),rgba(26,44,76,.82)),linear-gradient(135deg,#111827,#ff9900)}
+  h1{font-size:72px;line-height:.95;margin:0;font-weight:900;letter-spacing:-.06em} h2{font-size:44px;line-height:1.05;margin:0;font-weight:900;letter-spacing:-.035em;color:#fff} h3{font-size:28px;margin:0 0 10px;font-weight:850;color:#fff} p{font-size:21px;line-height:1.48;color:var(--muted);margin:0}.large{font-size:26px}.small{font-size:15px}.tiny{font-size:12px}.muted{color:var(--muted)} .accent{color:var(--accent)} .green{color:var(--green)} .blue{color:var(--blue)}
+  .kicker{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#ffe9b3;background:rgba(255,153,0,.15);border:1px solid rgba(255,153,0,.35);padding:9px 14px;border-radius:999px;width:max-content}
+  .subtitle{max-width:940px;font-size:28px;color:#d8e2f2;margin-top:8px}.meta{display:flex;gap:16px;flex-wrap:wrap;margin-top:16px}.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.08);padding:10px 16px;border-radius:999px;font-size:16px;font-weight:700;color:#f1f5f9}
+  .grid{display:grid;gap:22px}.grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid-5{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:28px;padding:26px;box-shadow:0 22px 70px rgba(0,0,0,.25)}
+  .card.light{background:#fff;color:var(--dark);border-color:#d8e0ea}.card.light h3,.card.light h4{color:var(--dark)}.card.light p,.card.light li{color:#475569}.card.orange{background:linear-gradient(135deg,#ff9900,#ffc86d);color:#111827}.card.orange h3,.card.orange p{color:#111827}
+  ul{margin:8px 0 0 0;padding:0;list-style:none}li{font-size:19px;line-height:1.42;color:#d6e0ee;margin:10px 0;padding-left:30px;position:relative}li:before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:900}.light li:before{color:#0ea66b}
+  .num{height:42px;width:42px;border-radius:14px;background:var(--accent);display:flex;align-items:center;justify-content:center;color:#111827;font-weight:900;font-size:20px;margin-bottom:14px}.icon{font-size:36px;margin-bottom:12px}.bigicon{font-size:80px;filter:drop-shadow(0 18px 24px rgba(0,0,0,.3))}
+  .architecture{display:grid;grid-template-columns:1fr 80px 1fr 80px 1fr 80px 1fr;align-items:center;gap:10px;margin-top:10px}.layer{min-height:260px;border-radius:28px;padding:24px;background:#fff;color:#111827;box-shadow:0 22px 60px rgba(0,0,0,.25)}.layer h3{color:#111827}.arrow{font-size:46px;color:var(--accent);text-align:center;font-weight:900}
+  .code{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;background:#020617;color:#d7e2f0;border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:18px;font-size:16px;line-height:1.55;white-space:pre-wrap;box-shadow:inset 0 0 0 1px rgba(255,255,255,.04)}
+  .browser{background:#eef3f8;border-radius:28px;overflow:hidden;box-shadow:0 28px 80px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.25)}.bar{height:58px;background:#111827;display:flex;align-items:center;gap:14px;padding:0 20px}.logo{height:38px;width:38px;border-radius:12px;background:var(--accent);display:flex;align-items:center;justify-content:center}.search{height:38px;flex:1;background:#fff;border-radius:10px;color:#64748b;display:flex;align-items:center;padding:0 14px}.btn{background:var(--accent);border-radius:10px;color:#111827;padding:10px 18px;font-weight:900}.content{padding:28px;color:#111827}.product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.product-card{background:#fff;border-radius:20px;padding:20px;border:1px solid #d8e0ea;min-height:210px}.badge{display:inline-flex;padding:7px 12px;border-radius:999px;background:#dcfce7;color:#047857;font-size:13px;font-weight:900}.deal{background:#fff4cc;color:#9a5900}.product-img{height:70px;width:70px;border-radius:18px;background:linear-gradient(135deg,#e0e7ff,#fff7cc);display:flex;align-items:center;justify-content:center;font-size:38px;margin:14px 0}.price{font-size:26px;font-weight:900;color:#b12704;margin-top:10px}
+  .flow{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;align-items:stretch}.step{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:20px;position:relative}.step:after{content:"→";position:absolute;right:-16px;top:42%;font-size:26px;color:var(--accent);font-weight:900}.step:last-child:after{display:none}.step h4{margin:0;color:#fff;font-size:19px}.step p{font-size:15px;margin-top:8px}
+  .timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.state{background:rgba(255,255,255,.08);border-radius:24px;border:1px solid rgba(255,255,255,.12);padding:24px;text-align:center}.state strong{display:block;font-size:24px;margin-top:10px}.state .dot{height:18px;width:18px;border-radius:999px;background:var(--accent);margin:0 auto;box-shadow:0 0 0 8px rgba(255,153,0,.15)}
+  .team{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}.member{background:#fff;color:#111827;border-radius:24px;padding:22px;min-height:220px}.member h3{color:#111827;font-size:22px}.member p{color:#475569;font-size:15px}.avatar{width:58px;height:58px;border-radius:18px;background:linear-gradient(135deg,var(--accent),#6d5dfc);display:flex;align-items:center;justify-content:center;font-size:28px;margin-bottom:14px}
+  .diagram{background:#fff;color:#111827;border-radius:30px;padding:26px;display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;box-shadow:0 24px 70px rgba(0,0,0,.3)}.entity{border:2px solid #dbe5f2;border-radius:18px;padding:14px;background:#f8fafc}.entity h4{margin:0 0 8px;font-size:19px;color:#111827}.entity p{font-size:14px;color:#475569}.line{height:2px;background:#94a3b8;margin:14px 0}
+  .table{width:100%;border-collapse:collapse;background:#fff;color:#111827;border-radius:24px;overflow:hidden}.table th,.table td{padding:15px 18px;text-align:left;border-bottom:1px solid #e2e8f0;font-size:16px}.table th{background:#f1f5f9;color:#475569;text-transform:uppercase;font-size:13px;letter-spacing:.08em}.table tr:last-child td{border-bottom:none}
+  .progress{position:absolute;left:0;top:0;height:5px;background:linear-gradient(90deg,var(--accent),#6d5dfc);z-index:5;width:0}.slide-no{position:absolute;right:26px;bottom:20px;font-size:14px;color:#94a3b8;z-index:4}.hint{position:absolute;left:24px;bottom:18px;color:#94a3b8;font-size:13px;z-index:4}.bg-blob{position:absolute;border-radius:999px;filter:blur(50px);opacity:.22;z-index:1}.blob1{width:420px;height:420px;background:#ff9900;right:-120px;top:-140px}.blob2{width:360px;height:360px;background:#6d5dfc;left:-110px;bottom:-120px}.quote{font-size:34px;line-height:1.22;font-weight:850;letter-spacing:-.025em;color:#fff;max-width:930px}.split{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center;height:100%}
+  .notes{position:absolute;right:72px;bottom:54px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);padding:10px 14px;border-radius:14px;font-size:13px;color:#cbd5e1;display:none}.show-notes .notes{display:block}
+  @media print{html,body{overflow:visible}.deck{height:auto;overflow:visible}.slide{position:relative;display:flex!important;opacity:1!important;transform:none!important;height:100vh;page-break-after:always}.progress,.hint{display:none}}
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+  <div class="progress" id="progress"></div>
+  <div class="hint">← / → navigate · F fullscreen · N notes</div>
+
+  <section class="slide active title-slide">
+    <div class="bg-blob blob1"></div><div class="bg-blob blob2"></div>
+    <div class="slide-inner">
+      <span class="kicker">✨ OOP Clean Architecture Project</span>
+      <h1>MiniShop</h1>
+      <p class="subtitle">A Python OOP online shopping platform inspired by Amazon-style workflows: customer shopping, admin management, inventory, validation, checkout, and payment simulation.</p>
+      <div class="meta">
+        <span class="pill">Python</span><span class="pill">FastAPI</span><span class="pill">SQLAlchemy</span><span class="pill">SQLite</span><span class="pill">Jinja2</span><span class="pill">Pytest</span>
+      </div>
+      <p class="large" style="margin-top:18px;color:#fff;font-weight:800">MiniShop — Complete OOP Project Presentation</p>
+    </div>
+    <div class="notes">Opening: “Our goal was not only to make a shopping website, but to build it using real OOP design and clean architecture.”</div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <span class="kicker">Project Overview</span>
+      <h2>What we built</h2>
+      <div class="split">
+        <div>
+          <p class="quote">MiniShop is a working e-commerce web app where customers browse products, search, register, log in, manage carts, checkout, pay through a simulated payment flow, and view order history.</p>
+          <br><p>Admins manage products, inventory, orders, users, promotions, and stock status. The system is built around maintainable OOP layers instead of putting all logic in one file.</p>
+        </div>
+        <div class="browser">
+          <div class="bar"><div class="logo">🛍️</div><strong>MiniShop</strong><div class="search">Search products...</div><div class="btn">Search</div></div>
+          <div class="content">
+            <h3 style="color:#111827">Shop smarter. Live better.</h3>
+            <div class="product-grid">
+              <div class="product-card"><span class="badge">IN STOCK</span><div class="product-img">💻</div><strong>Asus-Ryzen</strong><div class="price">USD 499.99</div></div>
+              <div class="product-card"><span class="badge deal">DEAL</span><div class="product-img">🎧</div><strong>Bluetooth Headphones</strong><div class="price">USD 49.99</div></div>
+              <div class="product-card"><span class="badge">IN STOCK</span><div class="product-img">📘</div><strong>Data Science Handbook</strong><div class="price">USD 34.99</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div><div class="slide-no"></div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <span class="kicker">Problem & Purpose</span>
+      <h2>Why this project matters</h2>
+      <div class="grid grid-2">
+        <div class="card">
+          <div class="icon">⚠️</div><h3>The problem</h3>
+          <ul>
+            <li>Small features are easy alone, but difficult when connected.</li>
+            <li>Login, products, cart, payment, and admin tools must work together.</li>
+            <li>Poor structure causes duplicated logic, hard debugging, and broken flows.</li>
+          </ul>
+        </div>
+        <div class="card orange">
+          <div class="icon">🎯</div><h3>Our solution</h3>
+          <ul>
+            <li>Use OOP to model real business objects.</li>
+            <li>Separate domain, data access, business logic, and web routes.</li>
+            <li>Build a realistic online shopping workflow with validation and persistence.</li>
+          </ul>
+        </div>
+      </div>
+      <p>The project proposal defines MiniShop as an Amazon-style Python OOP shopping system focused on layered architecture, maintainability, SQLite persistence, validation, and end-to-end shopping workflows.</p>
+    </div><div class="slide-no"></div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <span class="kicker">Users & Actors</span>
+      <h2>Who uses MiniShop?</h2>
+      <div class="grid grid-5">
+        <div class="card light"><div class="bigicon">🧑‍💻</div><h3>Customer</h3><p>Browses, searches, views products, adds to cart, checks out, pays, views orders.</p></div>
+        <div class="card light"><div class="bigicon">🛡️</div><h3>Administrator</h3><p>Adds products, updates inventory, manages orders, users, promos, and status.</p></div>
+        <div class="card light"><div class="bigicon">🔐</div><h3>Auth System</h3><p>Handles registration, login, password hashing, and session access.</p></div>
+        <div class="card light"><div class="bigicon">🗄️</div><h3>Database</h3><p>Stores users, products, carts, orders, payments, reviews, and addresses.</p></div>
+        <div class="card light"><div class="bigicon">💳</div><h3>Payment Sim</h3><p>Validates demo payment input and updates payment state.</p></div>
+      </div>
+    </div><div class="slide-no"></div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <span class="kicker">Use Cases</span>
+      <h2>Main system features</h2>
+      <table class="table">
+        <tr><th>Customer-facing</th><th>Admin-facing</th><th>System process</th></tr>
+        <tr><td>Register account with required info</td><td>Add / edit / deactivate products</td><td>Validate input and show clear errors</td></tr>
+        <tr><td>Login and logout</td><td>Update inventory and stock status</td><td>Authenticate users and protect routes</td></tr>
+        <tr><td>Browse/search/filter products</td><td>Manage pending and shipped orders</td><td>Persist data using SQLite</td></tr>
+        <tr><td>Add items to cart and update quantities</td><td>Monitor users and order details</td><td>Validate stock before checkout</td></tr>
+        <tr><td>Checkout, pay, view receipts, request refund</td><td>Create product/category discounts</td><td>Simulate payment states and receipts</td></tr>
+      </table>
+    </div><div class="slide-no"></div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <span class="kicker">Technology Stack</span>
+      <h2>Tools used to build the platform</h2>
+      <div class="grid grid-3">
+        <div class="card"><div class="icon">🐍</div><h3>Backend</h3><ul><li>Python 3.10+</li><li>FastAPI routes</li><li>Service classes for business logic</li></ul></div>
+        <div class="card"><div class="icon">🗃️</div><h3>Database</h3><ul><li>SQLite database</li><li>SQLAlchemy ORM</li><li>Repository pattern</li></ul></div>
+        <div class="card"><div class="icon">🎨</div><h3>Frontend</h3><ul><li>Jinja2 templates</li><li>HTML/CSS pages</li><li>Amazon-style catalog layout</li></ul></div>
+        <div class="card"><div class="icon">🔐</div><h3>Security</h3><ul><li>Password hashing</li><li>Session authentication</li><li>Admin-only routes</li></ul></div>
+        <div class="card"><div class="icon">🧪</div><h3>Testing</h3><ul><li>Pytest unit tests</li><li>Integration flows</li><li>Startup/smoke checks</li></ul></div>
+        <div class="card"><div class="icon">🚀</div><h3>Runtime</h3><ul><li>Uvicorn server</li><li>Requirements file</li><li>Local browser demo</li></ul></div>
+      </div>
+    </div><div class="slide-no"></div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <span class="kicker">Clean Architecture</span>
+      <h2>4-layer project structure</h2>
+      <div class="architecture">
+        <div class="layer"><div class="num">1</div><h3>Domain Layer</h3><p>Core objects and rules.</p><ul><li>User</li><li>Product</li><li>Money</li><li>Order / OrderLine</li><li>Payment / Review / Address</li></ul></div>
+        <div class="arrow">→</div>
+        <div class="layer"><div class="num">2</div><h3>Repository Layer</h3><p>Data access abstraction.</p><ul><li>ProductRepository</li><li>UserRepository</li><li>OrderRepository</li><li>SQLAlchemy implementations</li></ul></div>
+        <div class="arrow">→</div>
+        <div class="layer"><div class="num">3</div><h3>Service Layer</h3><p>Use-case business logic.</p><ul><li>AuthService</li><li>CartService</li><li>OrderService</li><li>PaymentService</li><li>PromoService</li></ul></div>
+        <div class="arrow">→</div>
+        <div class="layer"><div class="num">4</div><h3>Web Layer</h3><p>FastAPI + templates.</p><ul><li>Routes</li><li>HTML pages</li><li>Forms</li><li>Admin views</li><li>JSON APIs</li></ul></div>
+      </div>
+    </div><div class="slide-no"></div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <span class="kicker">OOP Design</span>
+      <h2>How OOP is shown in the project</h2>
+      <div class="grid grid-2">
+        <div class="card"><h3>🔒 Encapsulation</h3><p>Rules stay inside the object/service that owns them.</p><div class="code">class Money:\n    currency: str\n    cents: int\n\n    def multiply(self, qty):\n        if qty < 0:\n            raise ValueError('qty >= 0')\n        return Money(self.currency, self.cents * qty)</div></div>
+        <div class="card"><h3>🔌 Abstraction</h3><p>Services depend on repository interfaces, not database details.</p><div class="code">class OrderService:\n    def __init__(self, order_repo, product_repo):\n        self._order_repo = order_repo\n        self._product_repo = product_repo</div></div>
+        <div class="card"><h3>🧩 Separation of concerns</h3><p>Routes handle requests; services decide business behavior; repositories persist data.</p></div>
+        <div class="card"><h3>♻️ Reusability</h3><p>Validation, payment, stock checks, and receipt generation are reusable across pages.</p></div>
+      </div>
+    </div><div class="slide-no"></div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <span class="kicker">Domain Model</span>
+      <h2>Core classes and relationships</h2>
+      <div class="diagram">
+        <div class="grid grid-2" style="gap:14px">
+          <div class="entity"><h4>User</h4><p>id, email, full_name, password_hash, role, active status</p></div>
+          <div class="entity"><h4>Product</h4><p>id, sku, name, price, category, quantity_available, active</p></div>
+          <div class="entity"><h4>Order</h4><p>id, user_id, status, total, shipping info, created_at</p></div>
+          <div class="entity"><h4>OrderLine</h4><p>product_id, sku, name, unit_price, qty, line_total()</p></div>
+          <div class="entity"><h4>Money</h4><p>currency + cents; supports add and multiply safely</p></div>
+          <div class="entity"><h4>Payment</h4><p>order_id, amount, status, provider, receipt reference</p></div>
+        </div>
+        <div>
+          <h3 style="color:#111827">Relationship summary</h3>
+          <ul>
+            <li>A customer can place many orders.</li>
+            <li>An order contains one or more order lines.</li>
+            <li>Each order line refers to a product.</li>
+            <li>Money is used for prices, totals, and line totals.</li>
+            <li>Payment belongs to an order and tracks state.</li>
+          </ul>
+        </div>
+      </div>
+    </div><div class="slide-no"></div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <span class="kicker">Repository Pattern</span>
+      <h2>Database logic is separated from business logic</h2>
+      <div class="split">
+        <div>
+          <p class="large">The service layer does not need to know if data comes from memory, SQLite, or another database. It calls repository methods.</p>
+          <div class="code" style="margin-top:22px">ProductRepository\n  list_active()\n  get_by_id(product_id)\n  get_by_sku(sku)\n  add(product)\n  save(product)\n\nSqlAlchemyProductRepository\n  converts ORM rows ↔ domain Product</div>
+        </div>
+        <div class="card orange"><h3>Why this matters</h3><ul><li>Easier to test with in-memory repos</li><li>Cleaner code organization</li><li>Database changes do not break services</li><li>Matches professional backend architecture</li></ul></div>
+      </div>
+    </div><div class="slide-no"></div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <span class="kicker">Service Layer</span>
+      <h2>Business logic is handled by services</h2>
+      <div class="grid grid-4">
+        <div class="card"><h3>AuthService</h3><p>Register, login, password hashing, user lookup.</p></div>
+        <div class="card"><h3>CartService</h3><p>Add/remove/update items, validate quantity and stock.</p></div>
+        <div class="card"><h3>OrderService</h3><p>Create orders, deduct stock, cancel and restock.</p></div>
+        <div class="card"><h3>PaymentService</h3><p>Payment simulation, paid/failed/refund states.</p></div>
+        <div class="card"><h3>AdminProductService</h3><p>Add products, update price, stock, and active status.</p></div>
+        <div class="card"><h3>PromoService</h3><p>Apply discounts to all, category, or single product.</p></div>
+        <div class="card"><h3>AddressService</h3><p>Create/update shipping addresses with ownership checks.</p></div>
+        <div class="card"><h3>ReceiptService</h3><p>Generate receipt text and simulated email receipt files.</p></div>
+      </div>
+    </div><div class="slide-no"></div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <span class="kicker">Customer Flow</span>
+      <h2>Complete shopping workflow</h2>
+      <div class="flow">
+        <div class="step"><div class="num">1</div><h4>Browse/Search</h4><p>Users view catalog, categories, and search results.</p></div>
+        <div class="step"><div class="num">2</div><h4>Register/Login</h4><p>Required before cart, checkout, and order history.</p></div>
+        <div class="step"><div class="num">3</div><h4>Add to Cart</h4><p>System checks stock and quantity before adding.</p></div>
+        <div class="step"><div class="num">4</div><h4>Checkout</h4><p>Customer reviews items and confirms shipping info.</p></div>
+        <div class="step"><div class="num">5</div><h4>Pay + Track</h4><p>Payment simulation updates state and order history.</p></div>
+      </div>
+      <div class="card light"><h3>Customer features included</h3><p>Product catalog, categories, search history, browsing history, profile editing, address management, order history, order details, cancellation/refund request, payment validation, receipts, and stock-aware cart behavior.</p></div>
+    </div><div class="slide-no"></div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <span class="kicker">Input Validation</span>
+      <h2>Error handling from login to checkout</h2>
+      <div class="grid grid-3">
+        <div class="card"><h3>Registration</h3><ul><li>Required first/last name</li><li>Email format validation</li><li>Phone/address required</li><li>Password strength rules</li></ul></div>
+        <div class="card"><h3>Login</h3><ul><li>Empty input blocked</li><li>Invalid email message</li><li>User not found stays on same page</li><li>Wrong password handled safely</li></ul></div>
+        <div class="card"><h3>Payment</h3><ul><li>Card number digits only</li><li>Expiry MM/YY with month 01–12</li><li>CVV numeric only</li><li>Invalid input shown clearly</li></ul></div>
+      </div>
+      <div class="code">Password rule shown to users:\n8–12 characters, at least 1 uppercase letter, 1 number, and 1 symbol.</div>
+    </div><div class="slide-no"></div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <span class="kicker">Inventory Logic</span>
+      <h2>Stock management and order safety</h2>
+      <div class="split">
+        <div>
+          <p class="quote">Stock is checked before cart updates and again before checkout so users cannot order more than available.</p>
+          <br><p>If a product has 10 units and a customer tries to order 100, the system should reject the action and tell the customer how many are available.</p>
+        </div>
+        <div class="card light">
+          <h3>Two-phase checkout</h3>
+          <ul>
+            <li>Validate all cart items first.</li>
+            <li>Confirm every product is active and in stock.</li>
+            <li>Only then deduct inventory.</li>
+            <li>If order is cancelled, stock is restored.</li>
+            <li>If admin changes stock, customers see the updated status.</li>
+          </ul>
+        </div>
+      </div>
+    </div><div class="slide-no"></div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <span class="kicker">Payment System</span>
+      <h2>Simulated payment state machine</h2>
+      <div class="timeline">
+        <div class="state"><div class="dot"></div><strong>PENDING</strong><p>Order created, waiting for payment.</p></div>
+        <div class="state"><div class="dot" style="background:var(--green)"></div><strong>PAID</strong><p>Valid demo payment succeeds.</p></div>
+        <div class="state"><div class="dot" style="background:var(--red)"></div><strong>FAILED</strong><p>Gateway failure or bad input.</p></div>
+        <div class="state"><div class="dot" style="background:var(--blue)"></div><strong>REFUNDED</strong><p>Refund request after payment.</p></div>
+      </div>
+      <div class="grid grid-2">
+        <div class="card"><h3>Validation rules</h3><ul><li>Card number must be 16 digits</li><li>Expiry must be future MM/YY</li><li>CVV must be 3 numeric digits</li><li>No real payment is charged</li></ul></div>
+        <div class="card"><h3>Receipt generation</h3><ul><li>Order number</li><li>User email</li><li>Products and quantities</li><li>Total amount and payment status</li></ul></div>
+      </div>
+    </div><div class="slide-no"></div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <span class="kicker">Admin Module</span>
+      <h2>Admin management features</h2>
+      <div class="grid grid-3">
+        <div class="card light"><div class="icon">📦</div><h3>Products</h3><ul><li>Add new products</li><li>Edit price/description</li><li>Activate/deactivate</li><li>Update inventory</li></ul></div>
+        <div class="card light"><div class="icon">🚚</div><h3>Orders</h3><ul><li>View pending orders</li><li>Search by order/customer/product/status</li><li>Update order state</li><li>See shipping details</li></ul></div>
+        <div class="card light"><div class="icon">👥</div><h3>Users</h3><ul><li>View customers</li><li>Track account status</li><li>Monitor active users</li><li>Support order/account issues</li></ul></div>
+      </div>
+      <div class="card orange"><h3>Promotions</h3><p>Admin can create discounts for all products, one category such as Books, or a single product such as Bluetooth Headphones.</p></div>
+    </div><div class="slide-no"></div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <span class="kicker">Database Persistence</span>
+      <h2>What the database stores</h2>
+      <div class="grid grid-4">
+        <div class="card"><h3>users</h3><p>Customer/admin accounts, hashed passwords, status.</p></div>
+        <div class="card"><h3>products</h3><p>Catalog data, category, price, stock, active status.</p></div>
+        <div class="card"><h3>orders</h3><p>Order header, total, status, shipping information.</p></div>
+        <div class="card"><h3>order_lines</h3><p>Product name, SKU, quantity, unit price per order.</p></div>
+        <div class="card"><h3>payments</h3><p>Payment status, amount, provider reference.</p></div>
+        <div class="card"><h3>addresses</h3><p>Customer shipping and billing address records.</p></div>
+        <div class="card"><h3>reviews</h3><p>Ratings and comments tied to products/users.</p></div>
+        <div class="card"><h3>promotions</h3><p>Discount campaigns by scope and percentage.</p></div>
+      </div>
+      <p>Persistence means data remains after the app restarts, unlike a temporary in-memory system.</p>
+    </div><div class="slide-no"></div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <span class="kicker">Testing Strategy</span>
+      <h2>How we verify the system</h2>
+      <div class="grid grid-3">
+        <div class="card"><h3>Unit tests</h3><ul><li>Money calculations</li><li>Password hashing</li><li>Cart quantity and stock rules</li><li>Order status transitions</li></ul></div>
+        <div class="card"><h3>Integration tests</h3><ul><li>Register → login</li><li>Add to cart → checkout</li><li>Order creation and stock deduction</li><li>Cancel order and restock</li></ul></div>
+        <div class="card"><h3>Smoke tests</h3><ul><li>App starts</li><li>Catalog loads</li><li>Auth pages render</li><li>Admin routes protected</li></ul></div>
+      </div>
+      <p>Testing supports the OOP design because services and repositories can be tested independently.</p>
+    </div><div class="slide-no"></div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <span class="kicker">Live Demo Plan</span>
+      <h2>Recommended presentation demo</h2>
+      <div class="flow">
+        <div class="step"><div class="num">1</div><h4>Open catalog</h4><p>Show categories, search bar, stock/deal badges.</p></div>
+        <div class="step"><div class="num">2</div><h4>Register/Login</h4><p>Try invalid email/password first to show validation.</p></div>
+        <div class="step"><div class="num">3</div><h4>Add to cart</h4><p>Add in-stock item and show cart total.</p></div>
+        <div class="step"><div class="num">4</div><h4>Checkout/pay</h4><p>Show payment validation and receipt/order detail.</p></div>
+        <div class="step"><div class="num">5</div><h4>Admin panel</h4><p>Update stock, order status, and create discount.</p></div>
+      </div>
+      <div class="card light"><h3>Professor question ready answer</h3><p>“We used OOP so each part has one responsibility: domain objects represent business data, services handle rules, repositories handle database access, and routes only connect the web request to the service.”</p></div>
+    </div><div class="slide-no"></div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <span class="kicker">Team Responsibilities</span>
+      <h2>Team contribution map</h2>
+      <div class="team">
+        <div class="member"><div class="avatar">🧠</div><h3>Sushant Humagain</h3><p><b>Project Lead & Backend Architecture</b></p><p>Layer design, code integration, clean architecture direction.</p></div>
+        <div class="member"><div class="avatar">🔐</div><h3>Swagat Neupane</h3><p><b>User Auth & Security</b></p><p>Registration, login, password hashing, session authentication.</p></div>
+        <div class="member"><div class="avatar">🛒</div><h3>Ronish Shrestha</h3><p><b>Cart & Checkout</b></p><p>Cart logic, checkout, inventory validation, order creation flow.</p></div>
+        <div class="member"><div class="avatar">⚙️</div><h3>Samir Khadka</h3><p><b>Admin & Orders</b></p><p>Order history/detail pages, admin product/order management, inventory updates.</p></div>
+        <div class="member"><div class="avatar">🗄️</div><h3>Prince Yadav</h3><p><b>Database & Testing</b></p><p>SQLite/ORM persistence, schema relationships, unit and integration testing.</p></div>
+      </div>
+    </div><div class="slide-no"></div>
+  </section>
+
+  <section class="slide title-slide">
+    <div class="bg-blob blob1"></div><div class="bg-blob blob2"></div>
+    <div class="slide-inner" style="align-items:center;text-align:center;justify-content:center">
+      <div class="bigicon">🛍️</div>
+      <h1 style="font-size:86px">Thank You</h1>
+      <p class="subtitle">MiniShop demonstrates how a real e-commerce system can be built with OOP, clean architecture, database persistence, validation, and role-based workflows.</p>
+      <div class="meta" style="justify-content:center"><span class="pill">Questions?</span><span class="pill">Live Demo</span><span class="pill">OOP Design</span></div>
+    </div><div class="slide-no"></div>
+  </section>
+</div>
+
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+let idx=0;
+function show(i){idx=(i+slides.length)%slides.length;slides.forEach((s,n)=>s.classList.toggle('active',n===idx));document.getElementById('progress').style.width=((idx+1)/slides.length*100)+'%';document.querySelectorAll('.slide-no').forEach(el=>el.textContent=(idx+1)+' / '+slides.length)}
+function next(){show(idx+1)} function prev(){show(idx-1)}
+document.addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();next()} if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();prev()} if(e.key.toLowerCase()==='f'){document.documentElement.requestFullscreen?.()} if(e.key.toLowerCase()==='n'){document.body.classList.toggle('show-notes')}});
+document.addEventListener('click',e=>{if(e.clientX>innerWidth*0.72)next(); else if(e.clientX<innerWidth*0.28)prev();});
+show(0);
+</script>
+</body>
+</html>
